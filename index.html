@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Multikultural NTT - Games & Yel-Yel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #FFFBF5;
+            --fg: #3B1F0B;
+            --muted: #8B6F4E;
+            --accent: #FF6B35;
+            --accent2: #00C853;
+            --accent3: #FFD600;
+            --accent4: #FF4081;
+            --laut: #00B0FF;
+            --ikatan: #8B3A2F;
+            --savana: #FF9100;
+            --card: #FFFFFF;
+            --border: #F0DCC0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Pola tenun ikat halus */
+        .ikat-pattern {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; opacity: 0.03;
+            background-image:
+                repeating-linear-gradient(0deg, var(--ikatan) 0px, var(--ikatan) 2px, transparent 2px, transparent 24px),
+                repeating-linear-gradient(90deg, var(--savana) 0px, var(--savana) 2px, transparent 2px, transparent 24px);
+        }
+
+        /* ============ SPARKLE CANVAS ============ */
+        .sparkle-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+
+        /* ============ RAINBOW TEXT ============ */
+        .rainbow-text {
+            background: linear-gradient(90deg, #FF6B35, #FFD600, #00C853, #00B0FF, #FF4081, #FF6B35);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowShift 3s linear infinite;
+        }
+        @keyframes rainbowShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* ============ BOUNCING EMOJI DECORATIONS ============ */
+        .fun-emojis {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        .fun-emoji {
+            position: absolute; font-size: 1.5rem; opacity: 0.25;
+            animation: funEmojiFloat 10s ease-in-out infinite;
+        }
+        @keyframes funEmojiFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-20px) rotate(15deg) scale(1.1); }
+            50% { transform: translateY(-8px) rotate(-10deg) scale(0.95); }
+            75% { transform: translateY(-25px) rotate(8deg) scale(1.05); }
+        }
+
+        /* ============ FLOATING MUSIC NOTES ============ */
+        .music-notes-float {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        .music-note {
+            position: absolute; font-size: 1.8rem; opacity: 0;
+            animation: noteFloat 6s ease-in-out infinite;
+        }
+        @keyframes noteFloat {
+            0% { transform: translateY(100%) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-120%) rotate(360deg); opacity: 0; }
+        }
+
+        /* ============ NAV ============ */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(255,251,245,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 3px solid var(--accent);
+            padding: 0.6rem 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-brand {
+            font-family: 'Fredoka One', cursive; font-size: 1.3rem;
+            color: var(--accent); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .nav-links { display: flex; gap: 0.5rem; }
+        .nav-links a {
+            text-decoration: none; padding: 0.4rem 1rem; border-radius: 20px;
+            font-weight: 700; font-size: 0.9rem; transition: all 0.3s; color: var(--fg);
+        }
+        .nav-links a:hover, .nav-links a.active { background: var(--accent); color: white; transform: scale(1.05); }
+
+        /* ============ HERO ============ */
+        .hero {
+            position: relative; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 6rem 1.5rem 3rem; overflow: hidden;
+        }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .hero-bg .blob {
+            position: absolute; border-radius: 50%; filter: blur(90px);
+            animation: blobFloat 8s ease-in-out infinite;
+        }
+        .hero-bg .blob:nth-child(1) { width: 450px; height: 450px; background: rgba(255,107,53,0.12); top: 5%; left: -8%; }
+        .hero-bg .blob:nth-child(2) { width: 400px; height: 400px; background: rgba(0,200,83,0.10); top: 45%; right: -5%; animation-delay: -3s; }
+        .hero-bg .blob:nth-child(3) { width: 350px; height: 350px; background: rgba(255,214,0,0.10); bottom: 5%; left: 25%; animation-delay: -5s; }
+        .hero-bg .blob:nth-child(4) { width: 280px; height: 280px; background: rgba(0,176,255,0.08); top: 15%; right: 10%; animation-delay: -2s; }
+        @keyframes blobFloat {
+            0%,100% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(30px,-20px) scale(1.05); }
+            66% { transform: translate(-20px,15px) scale(0.95); }
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 700px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(255,107,53,0.1); border: 2px solid var(--accent);
+            border-radius: 30px; padding: 0.5rem 1.4rem;
+            font-weight: 800; color: var(--accent); font-size: 0.9rem;
+            margin-bottom: 1.5rem; animation: bounceIn 0.8s ease;
+        }
+        .hero h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.2; margin-bottom: 1rem;
+            animation: slideUp 0.8s ease;
+        }
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem); color: var(--muted);
+            max-width: 580px; margin: 0 auto 2rem; font-weight: 700; line-height: 1.7;
+            animation: slideUp 1s ease;
+        }
+        .hero-buttons {
+            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+            animation: slideUp 1.2s ease;
+        }
+
+        /* ============ BUTTONS - super playful ============ */
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.9rem 2rem; border-radius: 50px;
+            font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+            border: none; cursor: pointer; transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+            text-decoration: none; position: relative; overflow: hidden;
+        }
+        .btn::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+            border-radius: 50px;
+        }
+        .btn:hover { transform: translateY(-4px) scale(1.05); }
+        .btn:active { transform: translateY(-1px) scale(0.98); }
+        .btn-primary { background: linear-gradient(135deg, #FF6B35, #FF8A50); color: white; box-shadow: 0 6px 25px rgba(255,107,53,0.35); }
+        .btn-secondary { background: linear-gradient(135deg, #00C853, #69F0AE); color: white; box-shadow: 0 6px 25px rgba(0,200,83,0.3); }
+        .btn-gold { background: linear-gradient(135deg, #FFD600, #FFAB00); color: #5D4037; box-shadow: 0 6px 25px rgba(255,214,0,0.35); }
+        .btn-pink { background: linear-gradient(135deg, #FF4081, #FF80AB); color: white; box-shadow: 0 6px 25px rgba(255,64,129,0.3); }
+
+        .hero-banner {
+            position: relative; z-index: 2;
+            background: linear-gradient(135deg, var(--accent), var(--accent3), var(--accent2));
+            background-size: 200% auto;
+            animation: rainbowShift 4s linear infinite;
+            color: white; padding: 0.6rem 2.5rem; border-radius: 0 0 20px 20px;
+            font-family: 'Fredoka One', cursive; font-size: 0.9rem;
+            letter-spacing: 2px; margin-top: 1rem;
+            box-shadow: 0 6px 20px rgba(255,107,53,0.3);
+        }
+
+        /* Wavy divider */
+        .wavy-divider {
+            position: relative; z-index: 2; width: 100%; overflow: hidden; line-height: 0;
+        }
+        .wavy-divider svg { width: 100%; height: 60px; }
+
+        /* ============ SECTION UMUM ============ */
+        section { position: relative; z-index: 2; padding: 5rem 1.5rem; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 0.5rem;
+        }
+        .section-header p { color: var(--muted); font-weight: 600; font-size: 1.05rem; max-width: 550px; margin: 0 auto; }
+        .section-divider {
+            width: 80px; height: 6px; border-radius: 3px; margin: 1rem auto 0;
+            background: linear-gradient(90deg, var(--accent), var(--accent3), var(--accent2));
+        }
+
+        /* ============ INFO NTT ============ */
+        .ntt-info-section { background: linear-gradient(180deg, var(--bg) 0%, #FFF5EB 100%); }
+        .ntt-info-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem; max-width: 950px; margin: 0 auto;
+        }
+        .ntt-info-card {
+            background: var(--card); border: 2px solid var(--border); border-radius: 24px;
+            padding: 1.5rem; transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+            position: relative; overflow: hidden;
+        }
+        .ntt-info-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 8px; height: 100%;
+        }
+        .ntt-info-card:nth-child(1)::before { background: linear-gradient(180deg, var(--accent), var(--savana)); }
+        .ntt-info-card:nth-child(2)::before { background: linear-gradient(180deg, var(--accent2), #69F0AE); }
+        .ntt-info-card:nth-child(3)::before { background: linear-gradient(180deg, var(--accent3), #FFAB00); }
+        .ntt-info-card:nth-child(4)::before { background: linear-gradient(180deg, var(--laut), #40C4FF); }
+        .ntt-info-card:nth-child(5)::before { background: linear-gradient(180deg, var(--accent4), #FF80AB); }
+        .ntt-info-card:nth-child(6)::before { background: linear-gradient(180deg, var(--ikatan), var(--savana)); }
+        .ntt-info-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+        .ntt-info-card h4 {
+            font-family: 'Fredoka One', cursive; font-size: 1.1rem; margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .ntt-info-card:nth-child(1) h4 { color: var(--accent); }
+        .ntt-info-card:nth-child(2) h4 { color: var(--accent2); }
+        .ntt-info-card:nth-child(3) h4 { color: #F9A825; }
+        .ntt-info-card:nth-child(4) h4 { color: var(--laut); }
+        .ntt-info-card:nth-child(5) h4 { color: var(--accent4); }
+        .ntt-info-card:nth-child(6) h4 { color: var(--ikatan); }
+        .ntt-info-card p { color: var(--muted); font-weight: 600; line-height: 1.6; font-size: 0.9rem; }
+        .ntt-info-card .info-emoji { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+
+        /* ============ GAME ============ */
+        .game-section { background: linear-gradient(180deg, #FFF5EB 0%, #FFECD2 100%); }
+        .game-controls { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .game-stat {
+            background: var(--card); border: 2px solid var(--border); border-radius: 50px;
+            padding: 0.6rem 1.5rem; display: flex; align-items: center; gap: 0.5rem;
+            font-weight: 800; font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .game-stat:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .game-stat i { color: var(--accent); }
+        .game-stat .sv { color: var(--accent2); font-size: 1.1rem; }
+        .difficulty-select { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+        .diff-btn {
+            padding: 0.5rem 1.2rem; border-radius: 50px; border: 2px solid var(--border);
+            background: var(--card); font-family: 'Nunito', sans-serif; font-weight: 800;
+            cursor: pointer; transition: all 0.3s; font-size: 0.9rem;
+        }
+        .diff-btn.active { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 4px 15px rgba(255,107,53,0.3); }
+        .diff-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
+
+        .card-grid { display: grid; gap: 12px; max-width: 650px; margin: 0 auto 2rem; perspective: 1200px; }
+        .card-grid.grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .card-grid.grid-6 { grid-template-columns: repeat(6, 1fr); }
+
+        .memory-card {
+            aspect-ratio: 1; cursor: pointer; position: relative;
+            transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(.34,1.56,.64,1);
+            border-radius: 18px;
+        }
+        .memory-card.flipped { transform: rotateY(180deg); }
+        .memory-card.matched { animation: matchPop 0.6s cubic-bezier(.34,1.56,.64,1); }
+        .memory-card.matched .card-front {
+            border-color: var(--accent2);
+            box-shadow: 0 0 25px rgba(0,200,83,0.4), 0 0 50px rgba(0,200,83,0.1);
+        }
+        @keyframes matchPop {
+            0% { transform: rotateY(180deg) scale(1); }
+            40% { transform: rotateY(180deg) scale(1.2); }
+            70% { transform: rotateY(180deg) scale(0.95); }
+            100% { transform: rotateY(180deg) scale(1); }
+        }
+        .card-face {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            border-radius: 18px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; border: 3px solid var(--border);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .card-back {
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            color: white; font-size: 1.5rem; overflow: hidden;
+        }
+        .card-back .cb-deco {
+            position: absolute; width: 80%; height: 80%;
+            border: 3px dashed rgba(255,255,255,0.3); border-radius: 50%;
+            animation: spinSlow 12s linear infinite;
+        }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .card-back .cb-icon { position: relative; z-index: 1; font-size: 1.8rem; }
+
+        .card-front { background: var(--card); transform: rotateY(180deg); gap: 4px; padding: 6px; }
+        .card-front .ce { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+        .card-front .cl { font-size: clamp(0.5rem, 1.4vw, 0.72rem); font-weight: 800; text-align: center; color: var(--fg); line-height: 1.2; }
+
+        .culture-info {
+            background: var(--card); border: 2px solid var(--border); border-radius: 20px;
+            padding: 1.5rem; max-width: 650px; margin: 0 auto; min-height: 80px; transition: all 0.4s;
+        }
+        .culture-info h4 { font-family: 'Fredoka One', cursive; color: var(--accent2); margin-bottom: 0.3rem; }
+        .culture-info p { color: var(--muted); font-weight: 600; line-height: 1.6; }
+
+        /* Modal hasil */
+        .game-result-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200;
+            display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px);
+        }
+        .game-result-overlay.show { display: flex; }
+        .game-result {
+            background: var(--card); border-radius: 28px; padding: 2.5rem;
+            text-align: center; max-width: 420px; width: 90%; animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1);
+            border: 3px solid var(--accent3);
+        }
+        @keyframes popIn { 0% { transform: scale(0.5) rotate(-5deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+        .game-result h3 { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--accent2); margin-bottom: 1rem; }
+        .game-result .result-stats { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .result-stat { text-align: center; }
+        .result-stat .val { font-size: 2.2rem; font-weight: 900; color: var(--accent); }
+        .result-stat .label { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+        /* ============ YEL-YEL ============ */
+        .yel-section { background: linear-gradient(180deg, #FFECD2 0%, #E8F5E9 100%); position: relative; }
+
+        .yel-cards {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem; max-width: 950px; margin: 0 auto 3rem;
+        }
+        .yel-card {
+            background: var(--card); border: 2px solid var(--border); border-radius: 24px;
+            padding: 1.8rem; transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+            cursor: default; position: relative; overflow: hidden;
+        }
+        .yel-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 8px; height: 100%;
+        }
+        .yel-card:nth-child(1)::before { background: linear-gradient(180deg, var(--accent), var(--savana)); }
+        .yel-card:nth-child(2)::before { background: linear-gradient(180deg, var(--accent2), #69F0AE); }
+        .yel-card:nth-child(3)::before { background: linear-gradient(180deg, var(--accent3), #FFAB00); }
+        .yel-card:nth-child(4)::before { background: linear-gradient(180deg, var(--laut), #40C4FF); }
+        .yel-card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(0,0,0,0.08); }
+        .yel-card.playing {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(255,107,53,0.15);
+            animation: cardPulse 1s ease-in-out infinite;
+        }
+        @keyframes cardPulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(255,107,53,0.15); }
+            50% { box-shadow: 0 0 45px rgba(255,107,53,0.25); }
+        }
+        .yel-card-title {
+            font-family: 'Fredoka One', cursive; font-size: 1.15rem;
+            margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .yel-card:nth-child(1) .yel-card-title { color: var(--accent); }
+        .yel-card:nth-child(2) .yel-card-title { color: var(--accent2); }
+        .yel-card:nth-child(3) .yel-card-title { color: #F9A825; }
+        .yel-card:nth-child(4) .yel-card-title { color: var(--laut); }
+        .yel-lyrics { font-weight: 700; line-height: 2.2; color: var(--fg); font-size: 0.95rem; }
+        .yel-lyrics .line {
+            opacity: 0.3; transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+            padding: 3px 10px; border-radius: 10px; display: block;
+        }
+        .yel-lyrics .line.active {
+            opacity: 1; background: rgba(255,107,53,0.08);
+            transform: scale(1.05) translateX(6px);
+            font-size: 1.02em;
+        }
+        .yel-play-btn {
+            margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.6rem 1.4rem; border-radius: 50px; border: 2px solid var(--border);
+            background: transparent; font-family: 'Nunito', sans-serif; font-weight: 800;
+            font-size: 0.9rem; cursor: pointer; transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+            color: var(--fg);
+        }
+        .yel-play-btn:hover { transform: scale(1.08); }
+        .yel-card:nth-child(1) .yel-play-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+        .yel-card:nth-child(2) .yel-play-btn:hover { background: var(--accent2); color: white; border-color: var(--accent2); }
+        .yel-card:nth-child(3) .yel-play-btn:hover { background: var(--accent3); color: #5D4037; border-color: var(--accent3); }
+        .yel-card:nth-child(4) .yel-play-btn:hover { background: var(--laut); color: white; border-color: var(--laut); }
+
+        /* Drum */
+        .drum-section { max-width: 700px; margin: 0 auto; }
+        .drum-section h3 { font-family: 'Fredoka One', cursive; text-align: center; font-size: 1.5rem; margin-bottom: 1rem; color: var(--accent); }
+        .drum-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+        .drum-pad {
+            aspect-ratio: 1; border-radius: 20px; border: 3px solid transparent;
+            cursor: pointer; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: 4px; font-weight: 800; font-family: 'Nunito', sans-serif;
+            transition: all 0.2s cubic-bezier(.34,1.56,.64,1); color: white;
+            position: relative; overflow: hidden;
+        }
+        .drum-pad::after {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(255,255,255,0); transition: background 0.15s; border-radius: 17px;
+        }
+        .drum-pad:active::after { background: rgba(255,255,255,0.4); }
+        .drum-pad:hover { transform: scale(1.08); }
+        .drum-pad.hit { animation: drumHit 0.3s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes drumHit { 0% { transform: scale(1); } 50% { transform: scale(0.85); } 100% { transform: scale(1.1); } }
+        .drum-pad .pi { font-size: 1.6rem; }
+        .drum-pad .pn { font-size: 0.65rem; letter-spacing: 0.3px; }
+        .drum-pad:nth-child(1) { background: linear-gradient(135deg, #FF6B35, #FF8A50); }
+        .drum-pad:nth-child(2) { background: linear-gradient(135deg, #00C853, #69F0AE); }
+        .drum-pad:nth-child(3) { background: linear-gradient(135deg, #FFD600, #FFAB00); }
+        .drum-pad:nth-child(4) { background: linear-gradient(135deg, #00B0FF, #40C4FF); }
+        .drum-pad:nth-child(5) { background: linear-gradient(135deg, #FF4081, #FF80AB); }
+        .drum-pad:nth-child(6) { background: linear-gradient(135deg, #FF9100, #FFAB40); }
+        .drum-pad:nth-child(7) { background: linear-gradient(135deg, #7C4DFF, #B388FF); }
+        .drum-pad:nth-child(8) { background: linear-gradient(135deg, #00BFA5, #64FFDA); }
+        .rhythm-presets { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+        .rhythm-btn {
+            padding: 0.5rem 1rem; border-radius: 50px; border: 2px solid var(--border);
+            background: var(--card); font-family: 'Nunito', sans-serif; font-weight: 700;
+            cursor: pointer; transition: all 0.3s; font-size: 0.85rem;
+        }
+        .rhythm-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
+        .rhythm-btn.active { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 4px 15px rgba(255,107,53,0.3); }
+
+        /* ============ KUIS ============ */
+        .quiz-section { background: linear-gradient(180deg, #E8F5E9 0%, var(--bg) 100%); }
+        .quiz-container { max-width: 650px; margin: 0 auto; }
+        .quiz-progress { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+        .quiz-progress-bar { flex: 1; height: 12px; background: var(--border); border-radius: 6px; overflow: hidden; }
+        .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3)); border-radius: 6px; transition: width 0.5s cubic-bezier(.34,1.56,.64,1); width: 0%; }
+        .quiz-progress-text { font-weight: 800; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+        .quiz-question-card {
+            background: var(--card); border: 2px solid var(--border); border-radius: 24px;
+            padding: 2rem; margin-bottom: 1rem;
+        }
+        .quiz-question-card h3 { font-family: 'Fredoka One', cursive; font-size: 1.15rem; margin-bottom: 1.5rem; line-height: 1.5; }
+        .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+        .quiz-option {
+            padding: 0.9rem 1.2rem; border: 2px solid var(--border); border-radius: 16px;
+            background: var(--card); font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem;
+            cursor: pointer; transition: all 0.3s cubic-bezier(.34,1.56,.64,1); text-align: left;
+            display: flex; align-items: center; gap: 0.7rem;
+        }
+        .quiz-option:hover:not(.disabled) { border-color: var(--accent); background: rgba(255,107,53,0.04); transform: translateX(4px); }
+        .quiz-option.correct { border-color: var(--accent2); background: rgba(0,200,83,0.08); color: var(--accent2); transform: scale(1.02); }
+        .quiz-option.wrong { border-color: #E53935; background: rgba(229,57,53,0.06); color: #E53935; }
+        .quiz-option .ol {
+            width: 30px; height: 30px; border-radius: 10px; background: var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 0.8rem; flex-shrink: 0; transition: all 0.3s;
+        }
+        .quiz-option.correct .ol { background: var(--accent2); color: white; }
+        .quiz-option.wrong .ol { background: #E53935; color: white; }
+        .quiz-feedback {
+            padding: 1rem 1.2rem; border-radius: 16px; font-weight: 700; margin-bottom: 1rem;
+            display: none; animation: slideUp 0.4s cubic-bezier(.34,1.56,.64,1);
+        }
+        .quiz-feedback.show { display: block; }
+        .quiz-feedback.correct-fb { background: rgba(0,200,83,0.08); color: var(--accent2); border: 2px solid rgba(0,200,83,0.15); }
+        .quiz-feedback.wrong-fb { background: rgba(229,57,53,0.06); color: #E53935; border: 2px solid rgba(229,57,53,0.1); }
+        .quiz-next-btn { display: none; margin: 0 auto; }
+        .quiz-next-btn.show { display: inline-flex; }
+
+        /* Footer */
+        footer {
+            position: relative; z-index: 2; text-align: center;
+            padding: 3rem 1.5rem;
+            background: linear-gradient(135deg, #3B1F0B, #5D4037);
+            color: rgba(255,255,255,0.6);
+        }
+        footer h3 { font-family: 'Fredoka One', cursive; color: white; font-size: 1.3rem; margin-bottom: 0.5rem; }
+        footer .footer-motto { font-weight: 700; color: var(--accent3); font-size: 1.1rem; margin-bottom: 1rem; }
+
+        /* Toast */
+        .toast-container { position: fixed; top: 80px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 0.5rem; }
+        .toast {
+            background: var(--card); border: 2px solid var(--accent2); border-radius: 16px;
+            padding: 0.8rem 1.2rem; font-weight: 700; font-size: 0.9rem;
+            display: flex; align-items: center; gap: 0.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            animation: toastIn 0.5s cubic-bezier(.34,1.56,.64,1), toastOut 0.4s ease 2.5s forwards;
+            max-width: 320px;
+        }
+        @keyframes toastIn { from { transform: translateX(120%) rotate(5deg); opacity: 0; } to { transform: translateX(0) rotate(0deg); opacity: 1; } }
+        @keyframes toastOut { to { transform: translateX(120%); opacity: 0; } }
+
+        .confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 250; }
+
+        /* Animasi umum */
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.1); } 70% { transform: scale(0.95); } 100% { transform: scale(1); opacity: 1; } }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(.34,1.56,.64,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Match sparkle effect */
+        .match-sparkle {
+            position: absolute; pointer-events: none; z-index: 10;
+            animation: sparkleBurst 0.8s ease-out forwards;
+        }
+        @keyframes sparkleBurst {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Score popup */
+        .score-popup {
+            position: fixed; z-index: 60; pointer-events: none;
+            font-family: 'Fredoka One', cursive; font-size: 2rem;
+            animation: scoreFloat 1.2s ease-out forwards;
+        }
+        @keyframes scoreFloat {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            20% { transform: translateY(-10px) scale(1.2); opacity: 1; }
+            100% { transform: translateY(-60px) scale(0.8); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            nav { padding: 0.5rem 1rem; }
+            .nav-brand { font-size: 1rem; }
+            .nav-links a { padding: 0.3rem 0.6rem; font-size: 0.72rem; }
+            section { padding: 3rem 1rem; }
+            .drum-pads { gap: 8px; }
+            .yel-cards { grid-template-columns: 1fr; }
+            .card-grid.grid-6 { grid-template-columns: repeat(4, 1fr); }
+            .hero-banner { font-size: 0.65rem; padding: 0.3rem 1rem; }
+            .ntt-info-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ikat-pattern"></div>
+<canvas class="sparkle-canvas" id="sparkleCanvas"></canvas>
+
+<nav>
+    <div class="nav-brand"><i class="fas fa-mountain-sun"></i> Multikultural NTT</div>
+    <div class="nav-links">
+        <a href="#info" class="active">Materi</a>
+        <a href="#game">Game</a>
+        <a href="#yel">Yel-Yel</a>
+        <a href="#kuis">Kuis</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>
+    </div>
+    <div class="fun-emojis" id="funEmojis"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-star"></i> Workshop Multikultural NTT</div>
+        <h1>
+            <span class="rainbow-text">Berbeda tapi Bersatu</span><br>
+            Keberagaman NTT
+        </h1>
+        <p>Dari Sabu sampai Rote, dari Flores sampai Sumba, dari Alor sampai Lembata — NTT kaya budaya! Ayo belajar sambil bermain!</p>
+        <div class="hero-buttons">
+            <a href="#info" class="btn btn-primary"><i class="fas fa-book-open"></i> Materi</a>
+            <a href="#game" class="btn btn-secondary"><i class="fas fa-gamepad"></i> Main Game</a>
+            <a href="#kuis" class="btn btn-gold"><i class="fas fa-brain"></i> Kuis</a>
+        </div>
+    </div>
+    <div class="hero-banner">WORKSHOP MULTIKULTURAL PROVINSI NTT 2025</div>
+</section>
+
+<!-- INFO -->
+<section class="ntt-info-section" id="info">
+    <div class="section-header reveal">
+        <h2>Keberagaman Budaya NTT</h2>
+        <p>Kenali kekayaan suku, bahasa, dan tradisi di Nusa Tenggara Timur</p>
+        <div class="section-divider"></div>
+    </div>
+    <div class="ntt-info-grid reveal" id="nttInfoGrid"></div>
+</section>
+
+<!-- GAME -->
+<section class="game-section" id="game">
+    <div class="section-header reveal">
+        <h2>Cocokkan Budaya NTT</h2>
+        <p>Balik kartu dan temukan pasangan budaya dari seluruh penjuru NTT!</p>
+        <div class="section-divider"></div>
+    </div>
+    <div class="difficulty-select reveal">
+        <button class="diff-btn active" data-level="easy" onclick="setDifficulty('easy')">Mudah (8 Kartu)</button>
+        <button class="diff-btn" data-level="medium" onclick="setDifficulty('medium')">Sedang (12 Kartu)</button>
+        <button class="diff-btn" data-level="hard" onclick="setDifficulty('hard')">Sulit (16 Kartu)</button>
+    </div>
+    <div class="game-controls reveal">
+        <div class="game-stat"><i class="fas fa-hand-pointer"></i> Langkah: <span class="sv" id="moveCount">0</span></div>
+        <div class="game-stat"><i class="fas fa-check-circle"></i> Cocok: <span class="sv" id="matchCount">0</span>/<span id="totalPairs">4</span></div>
+        <div class="game-stat"><i class="fas fa-clock"></i> Waktu: <span class="sv" id="gameTimer">0</span>s</div>
+        <button class="btn btn-primary" onclick="resetGame()" style="padding:0.5rem 1.2rem;font-size:0.85rem;border-radius:50px;"><i class="fas fa-redo"></i> Ulang</button>
+    </div>
+    <div class="card-grid grid-4 reveal" id="cardGrid"></div>
+    <div class="culture-info reveal" id="cultureInfo">
+        <h4>Selamat Datang di NTT!</h4>
+        <p>Balik kartu untuk menemukan pasangan budaya NTT. Setiap pasangan yang cocok akan menampilkan informasi di sini.</p>
+    </div>
+</section>
+
+<!-- YEL-YEL -->
+<section class="yel-section" id="yel">
+    <div class="section-header reveal">
+        <h2>Yel-Yel Multikultural NTT</h2>
+        <p>Teriakkan yel-yel semangat tentang keberagaman Nusa Tenggara Timur!</p>
+        <div class="section-divider"></div>
+    </div>
+    <div class="music-notes-float" id="musicNotes"></div>
+    <div class="yel-cards reveal" id="yelCards"></div>
+    <div class="drum-section reveal">
+        <h3><i class="fas fa-drum"></i> Alat Musik Tradisional NTT</h3>
+        <p style="text-align:center;color:var(--muted);font-weight:600;margin-bottom:1.5rem;">Tekan tombol atau gunakan keyboard (1-8) untuk memainkan alat musik!</p>
+        <div class="drum-pads" id="drumPads"></div>
+        <div class="rhythm-presets" id="rhythmPresets"></div>
+    </div>
+</section>
+
+<!-- KUIS -->
+<section class="quiz-section" id="kuis">
+    <div class="section-header reveal">
+        <h2>Kuis Budaya NTT</h2>
+        <p>Uji pengetahuanmu tentang keberagaman budaya Nusa Tenggara Timur!</p>
+        <div class="section-divider"></div>
+    </div>
+    <div class="quiz-container reveal">
+        <div class="quiz-progress">
+            <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+            <div class="quiz-progress-text" id="quizProgressText">0/10</div>
+        </div>
+        <div id="quizArea"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="btn btn-primary quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()">Soal Berikutnya <i class="fas fa-arrow-right"></i></button>
+    </div>
+</section>
+
+<footer>
+    <h3>Bhinneka Tunggal Ika NTT</h3>
+    <p class="footer-motto">Berbeda Suku, Satu NTT, Satu Indonesia!</p>
+    <p>Workshop Multikultural NTT - Belajar Keberagaman Nusa Tenggara Timur sambil Bermain</p>
+</footer>
+
+<div class="game-result-overlay" id="gameResultOverlay">
+    <div class="game-result">
+        <h3 id="resultTitle">Luar Biasa!</h3>
+        <div class="result-stats">
+            <div class="result-stat"><div class="val" id="resultMoves">0</div><div class="label">Langkah</div></div>
+            <div class="result-stat"><div class="val" id="resultTime">0</div><div class="label">Detik</div></div>
+            <div class="result-stat"><div class="val" id="resultStars">3</div><div class="label">Bintang</div></div>
+        </div>
+        <p id="resultMsg" style="color:var(--muted);font-weight:600;margin-bottom:1.5rem;"></p>
+        <button class="btn btn-primary" onclick="closeResult()"><i class="fas fa-redo"></i> Main Lagi</button>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+<script>
+// =============================================
+// NOTA MUSIK PENTATONIK
+// =============================================
+const N = {
+    C3:130.81, D3:146.83, E3:164.81, G3:196.00, A3:220.00,
+    C4:261.63, D4:293.66, E4:329.63, G4:392.00, A4:440.00,
+    C5:523.25, D5:587.33, E5:659.25, G5:783.99, A5:880.00
+};
+
+// =============================================
+// DATA BUDAYA NTT
+// =============================================
+const cultureData = [
+    { id:'sasando', emoji:'🎵', name:'Sasando', region:'Rote', desc:'Sasando adalah alat musik petik tradisional dari Pulau Rote yang terbuat dari daun lontar dan dawai. Suaranya merdu seperti harpa dan telah diakui sebagai warisan budaya nasional.' },
+    { id:'tenun', emoji:'🧶', name:'Tenun Ikat', region:'Seluruh NTT', desc:'Tenun ikat adalah kain tenun tradisional yang motifnya dibuat dengan teknik ikat sebelum dicelup warna. Setiap daerah di NTT memiliki motif tenun ikat yang khas dan unik.' },
+    { id:'mbaru', emoji:'🏠', name:'Rumah Mbaru Niang', region:'Manggarai, Flores', desc:'Rumah Mbaru Niang adalah rumah adat suku Manggarai yang berbentuk kerucut tinggi dengan 5 tingkat. Merupakan simbol kebersamaan dan struktur masyarakat Manggarai.' },
+    { id:'caci', emoji:'⚔️', name:'Tari Caci', region:'Manggarai, Flores', desc:'Tari Caci adalah tarian perang tradisional suku Manggarai yang dimainkan oleh dua penari dengan cambuk dan perisai. Tarian ini melambangkan keberanian dan kekuatan.' },
+    { id:'pasola', emoji:'🏇', name:'Pasola', region:'Sumba Barat', desc:'Pasola adalah upacara adat Sumba berupa permainan melempar tombak kayu dari atas kuda. Dilaksanakan setiap tahun sebagai ungkapan syukur dan memohon kesuburan tanah.' },
+    { id:'komodo', emoji:'🦎', name:'Komodo', region:'Pulau Komodo', desc:'Komodo adalah kadal terbesar di dunia yang hanya ditemukan di Taman Nasional Komodo, NTT. Panjangnya bisa mencapai 3 meter dan merupakan warisan alam dunia UNESCO.' },
+    { id:'sei', emoji:'🥩', name:"Se'i Daging", region:'Kupang & Rote', desc:"Se'i adalah daging asap khas NTT yang diasapi menggunakan kayu kosambi. Proses pengasapan menghasilkan aroma khas yang gurih dan daging yang empuk berwarna merah kecokelatan." },
+    { id:'jabu', emoji:'🏘️', name:'Rumah Adat Sumba', region:'Sumba', desc:'Rumah adat Sumba terdiri dari tiga bagian utama yang melambangkan alam semesta: dunia atas (atap tinggi), dunia tengah (tempat tinggal), dan dunia bawah (tiang penyangga).' },
+    { id:'bose', emoji:'🌽', name:'Jagung Bose', region:'Flores', desc:'Jagung Bose adalah makanan pokok khas Flores yang terbuat dari jagung giling yang dimasak hingga lembek. Biasa disajikan dengan sayuran dan ikan asin sebagai lauk.' },
+    { id:'foypay', emoji:'🪈', name:'Foy Pay', region:'Flores', desc:'Foy Pay adalah alat musik tiup tradisional dari Flores yang terbuat dari bambu. Dimainkan dengan cara ditiup menghasilkan melodi yang syahdu, biasa dimainkan saat upacara adat.' },
+    { id:'reba', emoji:'🎭', name:'Upacara Reba', region:'Ngada, Flores', desc:'Reba adalah upacara adat tahunan suku Ngada di Flores untuk menghormati leluhur dan merayakan panen. Dilaksanakan dengan tarian, nyanyian, dan makan bersama di alun-alun desa.' },
+    { id:'gong', emoji:'🥁', name:'Gong & Gendang', region:'Seluruh NTT', desc:'Gong dan gendang adalah alat musik perkusi tradisional yang dimainkan di hampir seluruh upacara adat NTT. Irama gong dan gendang menjadi pengiring tarian dan ritual kebesaran.' },
+];
+
+const nttInfoData = [
+    { emoji:'👥', title:'Keberagaman Suku', text:'NTT memiliki lebih dari 60 suku bangsa: Manggarai, Ngada, Ende, Sikka, Sumba, Rote, Sabu, Atoni, Tetun, Dawan, Alor, dan Lembata. Setiap suku punya bahasa dan adat tersendiri.' },
+    { emoji:'🗣️', title:'Keberagaman Bahasa', text:'Di NTT terdapat lebih dari 70 bahasa daerah! Bahasa Manggarai, Kupang, Dawan, Tetun, Rote, Sabu, Sikka, dan masih banyak lagi. Bahasa Indonesia mempersatukan kita semua.' },
+    { emoji:'🧶', title:'Tenun Ikat NTT', text:'NTT terkenal dengan tenun ikat yang tiap daerah punya motif khas: motif manu (ayam) dari Rote, motif kuda dan buaya dari Sumba, motif leo (kalajengking) dari Manggarai.' },
+    { emoji:'🏠', title:'Rumah Adat NTT', text:'Beragam rumah adat NTT: Mbaru Niang (Manggarai), rumah adat Sumba dengan atap menjulang tinggi, ume kbubu (Dawan/Timor), dan sa\'o (Ngada).' },
+    { emoji:'🎉', title:'Upacara Adat', text:'NTT kaya upacara adat: Pasola (Sumba), Reba (Ngada), Penti (Manggarai), dan Feti Awa (Sikka). Setiap upacara mengajarkan syukur, gotong royong, dan penghormatan leluhur.' },
+    { emoji:'🌴', title:'Keistimewaan Alam', text:'NTT memiliki keajaiban alam: Taman Nasional Komodo, Danau Kelimutu yang bervarna tiga, Pantai Pink, savana Sumba, dan gunung-gunung berapi di Flores yang menciptakan tanah subur.' },
+];
+
+// =============================================
+// YEL-YEL DENGAN MELODI
+// =============================================
+const yelYelData = [
+    {
+        title:'Yel-Yel NTT Bersatu', icon:'fa-fire',
+        lines:['Flores! Sumba! Rote! Sabu!','Timor! Alor! Lembata!','Enam puluh suku satu hati!','NTT Bersatu Jaya!'],
+        bpm: 110,
+        // Melodi pentatonik per baris (4 nada per baris)
+        melody: [
+            [N.C4, N.E4, N.G4, N.C5],    // naik - semangat
+            [N.A4, N.G4, N.E4, N.D4],    // turun - tegas
+            [N.C4, N.D4, N.E4, N.G4],    // membangun
+            [N.C5, N.E5, N.G5, N.C5],    // puncak - jaya!
+        ],
+        bass: [N.C3, N.A3, N.C3, N.C3]
+    },
+    {
+        title:'Yel-Yel Tenun Ikat', icon:'fa-scroll',
+        lines:['Tenun ikat! Tenun ikat!','Benang merah, benang biru!','Satu tenunan satu hati!','Budaya kita, Bangga NTT!'],
+        bpm: 130,
+        melody: [
+            [N.E4, N.G4, N.E4, N.G4],    // ritmis - tenun tenun
+            [N.A4, N.G4, N.E4, N.D4],    // merah biru - warna warni
+            [N.C4, N.E4, N.G4, N.A4],    // hangat - satu hati
+            [N.C5, N.A4, N.G4, N.E4],    // bangga - resolusi
+        ],
+        bass: [N.C3, N.A3, N.C3, N.C3]
+    },
+    {
+        title:'Yel-Yel Komodo', icon:'fa-dragon',
+        lines:['Komodo! Komodo! Kadal perkasa!','Dari NTT untuk Dunia!','Jaga alam! Jaga budaya!','Anak NTT Pantang Menyerah!'],
+        bpm: 120,
+        melody: [
+            [N.C4, N.C4, N.E4, N.G4],    // kuat - perkasa
+            [N.A4, N.C5, N.D5, N.E5],    // melambung - untuk dunia
+            [N.G4, N.A4, N.G4, N.E4],    // tegas - jaga jaga
+            [N.C5, N.D5, N.C5, N.G4],    // gagah - pantang menyerah
+        ],
+        bass: [N.C3, N.A3, N.G3, N.C3]
+    },
+    {
+        title:'Yel-Yel Sasando', icon:'fa-music',
+        lines:['Sasando berbunyi merdu!','Dari Rote ke seluruh NTT!','Berbeda suku! Bersatu nada!','Satu irama! Satu Indonesia!'],
+        bpm: 140,
+        melody: [
+            [N.E4, N.G4, N.A4, N.C5],    // merdu - naik manis
+            [N.D5, N.C5, N.A4, N.G4],    // mengalir - seluruh NTT
+            [N.A4, N.G4, N.E4, N.G4],    // harmonis - bersatu nada
+            [N.C5, N.E5, N.G5, N.C5],    // grand finale - satu Indonesia!
+        ],
+        bass: [N.C3, N.G3, N.A3, N.C3]
+    },
+];
+
+// Kuis NTT
+const quizData = [
+    { q:'Apa nama alat musik tradisional dari Pulau Rote yang terbuat dari daun lontar?', options:['Gamelan','Sasando','Angklung','Gambus'], answer:1, explanation:'Sasando adalah alat musik petik khas Rote, NTT, yang resonatornya terbuat dari daun lontar dan dawai-dawai yang dipetik menghasilkan suara seperti harpa.' },
+    { q:'Rumah adat Mbaru Niang berasal dari suku mana di NTT?', options:['Suku Sumba','Suku Rote','Suku Manggarai','Suku Dawan'], answer:2, explanation:'Rumah Mbaru Niang adalah rumah adat suku Manggarai di Flores, NTT, yang berbentuk kerucut tinggi dengan 5 tingkat.' },
+    { q:'Upacara adat Pasola yang melibatkan lemparan tombak dari atas kuda berasal dari daerah mana?', options:['Flores','Rote','Sumba','Timor'], answer:2, explanation:'Pasola adalah upacara adat tahunan masyarakat Sumba Barat berupa pertandingan melempar tombak kayu dari punggung kuda.' },
+    { q:'Hewan endemik NTT yang merupakan kadal terbesar di dunia adalah...', options:['Buaya Muara','Biawak Komodo','Kadal Biru','Iguana Hijau'], answer:1, explanation:'Komodo (Varanus komodoensis) adalah kadal terbesar di dunia yang hanya ditemukan di Pulau Komodo, Rinca, dan sekitarnya di NTT.' },
+    { q:"Makanan khas NTT berupa daging yang diasap dengan kayu kosambi disebut...", options:['Rendang',"Se'i Daging",'Sate Lilit','Babi Panggang'], answer:1, explanation:"Se'i adalah daging asap khas NTT yang diolah dengan pengasapan menggunakan kayu kosambi, menghasilkan aroma khas dan rasa gurih." },
+    { q:'Danau di Flores yang memiliki tiga warna berbeda yang berubah-ubah adalah...', options:['Danau Toba','Danau Sentani','Danau Kelimutu','Danau Poso'], answer:2, explanation:'Danau Kelimutu di Flores memiliki tiga kawah danau dengan warna yang berbeda-beda dan bisa berubah seiring waktu.' },
+    { q:'Berapa jumlah suku bangsa yang ada di Provinsi NTT?', options:['Lebih dari 10','Lebih dari 30','Lebih dari 60','Lebih dari 100'], answer:2, explanation:'NTT memiliki lebih dari 60 suku bangsa, termasuk suku Manggarai, Ngada, Sikka, Ende, Sumba, Rote, Sabu, Dawan, Atoni, dan lainnya.' },
+    { q:'Tari Caci yang menggunakan cambuk dan perisai berasal dari daerah mana?', options:['Sumba','Rote','Manggarai','Timor'], answer:2, explanation:'Tari Caci adalah tarian perang tradisional suku Manggarai di Flores yang dimainkan oleh dua pria menggunakan cambuk dan perisai.' },
+    { q:'Motif tenun ikat dari Sumba biasanya bergambar...', options:['Bunga matahari','Kuda dan buaya','Gunung dan laut','Ikan dan perahu'], answer:1, explanation:'Tenun ikat Sumba terkenal dengan motif kuda, buaya, kerang, dan figur manusia yang memiliki makna filosofis.' },
+    { q:'Upacara Reba yang dirayakan suku Ngada di Flores bertujuan untuk...', options:['Menyambut musim hujan','Menghormati leluhur dan merayakan panen','Memperingati kemerdekaan','Menyambut kelahiran bayi'], answer:1, explanation:'Reba adalah upacara adat tahunan suku Ngada di Flores untuk menghormati leluhur, merayakan panen, dan mempererat persatuan.' },
+];
+
+const drumInstruments = [
+    { name:'Gong Besar', icon:'🛎️', freq:80, type:'sine', duration:0.8 },
+    { name:'Gong Kecil', icon:'🔔', freq:200, type:'sine', duration:0.4 },
+    { name:'Gendang', icon:'🪘', freq:120, type:'triangle', duration:0.3 },
+    { name:'Sasando', icon:'🎵', freq:440, type:'sine', duration:0.5 },
+    { name:'Foy Pay', icon:'🪈', freq:650, type:'sine', duration:0.35 },
+    { name:'Tambur', icon:'🥁', freq:100, type:'triangle', duration:0.4 },
+    { name:'Suling', icon:'🎶', freq:800, type:'sine', duration:0.3 },
+    { name:'Perkusi', icon:'✋', freq:300, type:'triangle', duration:0.2 },
+];
+
+const rhythmPresets = [
+    { name:'Irama Manggarai', beats:[0,2,1,2,0,2,5,2,0,2,1,2,0,2,5,2], tempo:220 },
+    { name:'Irama Sumba', beats:[0,0,3,3,1,1,3,3,0,0,3,3,1,1,3,3], tempo:180 },
+    { name:'Irama Rote', beats:[3,2,3,2,3,2,5,2,3,2,3,2,3,2,5,2], tempo:260 },
+    { name:'Irama Sabu', beats:[0,2,2,0,2,2,0,5,0,2,2,0,2,2,0,5], tempo:200 },
+];
+
+// =============================================
+// AUDIO SYSTEM
+// =============================================
+let audioCtx = null;
+function getAudioContext() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+}
+
+function playNote(freq, duration, type, volume) {
+    const ctx = getAudioContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    // Sedikit pitch slide untuk kesan hidup
+    osc.frequency.exponentialRampToValueAtTime(Math.max(1, freq * 0.97), ctx.currentTime + duration);
+    const vol = volume || 0.2;
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.setValueAtTime(vol, ctx.currentTime + duration * 0.7);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + duration + 0.05);
+}
+
+// Mainkan melodi pendek (arpeggio)
+function playArpeggio(notes, tempo, type) {
+    const interval = 60000 / tempo / 2;
+    notes.forEach((freq, i) => {
+        setTimeout(() => playNote(freq, interval / 1000 * 1.5, type || 'triangle', 0.18), i * interval);
+    });
+}
+
+// Fanfare kemenangan
+function playVictoryFanfare() {
+    const melody = [N.C4, N.E4, N.G4, N.C5, N.E5, N.G5, N.C5];
+    const durations = [0.12, 0.12, 0.12, 0.25, 0.25, 0.5, 0.4];
+    let time = 0;
+    melody.forEach((freq, i) => {
+        setTimeout(() => playNote(freq, durations[i] + 0.1, 'triangle', 0.22), time * 1000);
+        time += durations[i];
+    });
+}
+
+// Suara happy saat match kartu
+function playMatchSound() {
+    playNote(N.C5, 0.15, 'triangle', 0.2);
+    setTimeout(() => playNote(N.E5, 0.15, 'triangle', 0.2), 100);
+    setTimeout(() => playNote(N.G5, 0.25, 'triangle', 0.25), 200);
+}
+
+// Suara flip kartu
+function playFlipSound() {
+    playNote(N.A4, 0.08, 'sine', 0.1);
+}
+
+// Suara benar di kuis
+function playCorrectSound() {
+    playNote(N.C5, 0.12, 'triangle', 0.2);
+    setTimeout(() => playNote(N.E5, 0.12, 'triangle', 0.2), 100);
+    setTimeout(() => playNote(N.G5, 0.2, 'triangle', 0.25), 200);
+    setTimeout(() => playNote(N.C5, 0.3, 'sine', 0.15), 320);
+}
+
+// Suara salah di kuis
+function playWrongSound() {
+    playNote(N.E3, 0.25, 'sawtooth', 0.12);
+    setTimeout(() => playNote(N.C3, 0.35, 'sawtooth', 0.1), 200);
+}
+
+// =============================================
+// SPARKLE CANVAS (bintang kecil bergerak)
+// =============================================
+function initSparkleCanvas() {
+    const canvas = document.getElementById('sparkleCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const stars = [];
+    for (let i = 0; i < 40; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 3 + 1,
+            speed: Math.random() * 0.3 + 0.1,
+            opacity: Math.random() * 0.5 + 0.1,
+            pulse: Math.random() * Math.PI * 2,
+            pulseSpeed: Math.random() * 0.03 + 0.01,
+            color: ['#FFD600', '#FF6B35', '#00C853', '#00B0FF', '#FF4081'][Math.floor(Math.random() * 5)]
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(star => {
+            star.y -= star.speed;
+            star.pulse += star.pulseSpeed;
+            const currentOpacity = star.opacity * (0.5 + 0.5 * Math.sin(star.pulse));
+            const currentSize = star.size * (0.8 + 0.2 * Math.sin(star.pulse));
+
+            if (star.y < -10) {
+                star.y = canvas.height + 10;
+                star.x = Math.random() * canvas.width;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = currentOpacity;
+            ctx.fillStyle = star.color;
+            ctx.beginPath();
+
+            // Bintang 4 titik
+            const s = currentSize;
+            ctx.moveTo(star.x, star.y - s * 2);
+            ctx.quadraticCurveTo(star.x + s * 0.3, star.y - s * 0.3, star.x + s * 2, star.y);
+            ctx.quadraticCurveTo(star.x + s * 0.3, star.y + s * 0.3, star.x, star.y + s * 2);
+            ctx.quadraticCurveTo(star.x - s * 0.3, star.y + s * 0.3, star.x - s * 2, star.y);
+            ctx.quadraticCurveTo(star.x - s * 0.3, star.y - s * 0.3, star.x, star.y - s * 2);
+            ctx.fill();
+            ctx.restore();
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+}
+
+// =============================================
+// FUN EMOJIS DI HERO
+// =============================================
+function renderFunEmojis() {
+    const container = document.getElementById('funEmojis');
+    const emojis = ['⭐','🌟','✨','💫','🎵','🎶','🧶','🦎','🏠','🎉','💪','🌈'];
+    emojis.forEach((e, i) => {
+        const el = document.createElement('span');
+        el.className = 'fun-emoji';
+        el.textContent = e;
+        el.style.top = (5 + Math.random() * 85) + '%';
+        el.style.left = (3 + Math.random() * 92) + '%';
+        el.style.animationDelay = (i * 0.8) + 's';
+        el.style.animationDuration = (8 + Math.random() * 5) + 's';
+        el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+        container.appendChild(el);
+    });
+}
+
+// =============================================
+// FLOATING MUSIC NOTES (di section yel-yel)
+// =============================================
+function renderMusicNotes() {
+    const container = document.getElementById('musicNotes');
+    const notes = ['♪','♫','♬','♩','🎵','🎶'];
+    for (let i = 0; i < 12; i++) {
+        const el = document.createElement('span');
+        el.className = 'music-note';
+        el.textContent = notes[Math.floor(Math.random() * notes.length)];
+        el.style.left = (5 + Math.random() * 90) + '%';
+        el.style.bottom = '0';
+        el.style.animationDelay = (i * 1.5) + 's';
+        el.style.animationDuration = (5 + Math.random() * 4) + 's';
+        el.style.fontSize = (1.2 + Math.random() * 1) + 'rem';
+        el.style.color = ['#FF6B35','#00C853','#FFD600','#00B0FF','#FF4081'][Math.floor(Math.random() * 5)];
+        container.appendChild(el);
+    }
+}
+
+// =============================================
+// SCORE POPUP
+// =============================================
+function showScorePopup(text, x, y, color) {
+    const popup = document.createElement('div');
+    popup.className = 'score-popup';
+    popup.textContent = text;
+    popup.style.left = x + 'px';
+    popup.style.top = y + 'px';
+    popup.style.color = color || 'var(--accent2)';
+    document.body.appendChild(popup);
+    setTimeout(() => popup.remove(), 1300);
+}
+
+// =============================================
+// INFO NTT
+// =============================================
+function renderNttInfo() {
+    document.getElementById('nttInfoGrid').innerHTML = nttInfoData.map(info => `
+        <div class="ntt-info-card">
+            <span class="info-emoji">${info.emoji}</span>
+            <h4>${info.title}</h4>
+            <p>${info.text}</p>
+        </div>`).join('');
+}
+
+// =============================================
+// GAME MEMORY CARD
+// =============================================
+let currentDifficulty = 'easy', cards = [], flippedCards = [], matchedPairs = 0, totalPairs = 0, moves = 0, gameTimerInterval = null, gameSeconds = 0, isLocked = false;
+
+function setDifficulty(level) {
+    currentDifficulty = level;
+    document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('active', b.dataset.level === level));
+    resetGame();
+}
+function getCardCount() { return currentDifficulty === 'easy' ? 8 : currentDifficulty === 'medium' ? 12 : 16; }
+
+function resetGame() {
+    clearInterval(gameTimerInterval); gameSeconds = 0; moves = 0; matchedPairs = 0; flippedCards = []; isLocked = false;
+    const count = getCardCount(); totalPairs = count / 2;
+    document.getElementById('moveCount').textContent = '0';
+    document.getElementById('matchCount').textContent = '0';
+    document.getElementById('totalPairs').textContent = totalPairs;
+    document.getElementById('gameTimer').textContent = '0';
+    document.getElementById('cultureInfo').innerHTML = '<h4>Selamat Datang di NTT!</h4><p>Balik kartu untuk menemukan pasangan budaya NTT. Setiap pasangan yang cocok akan menampilkan informasi di sini.</p>';
+
+    const shuffledData = [...cultureData].sort(() => Math.random() - 0.5).slice(0, totalPairs);
+    cards = [];
+    shuffledData.forEach(item => { cards.push({ ...item }); cards.push({ ...item }); });
+    cards.sort(() => Math.random() - 0.5);
+
+    const grid = document.getElementById('cardGrid');
+    grid.className = 'card-grid';
+    grid.classList.add(count <= 8 ? 'grid-4' : count <= 12 ? 'grid-6' : 'grid-4');
+    grid.innerHTML = '';
+    cards.forEach((card, i) => {
+        const el = document.createElement('div');
+        el.className = 'memory-card'; el.dataset.index = i; el.dataset.pairId = card.id;
+        el.innerHTML = `
+            <div class="card-face card-back"><div class="cb-deco"></div><span class="cb-icon">🧶</span></div>
+            <div class="card-face card-front">
+                <span class="ce">${card.emoji}</span>
+                <span class="cl">${card.name}<br><small style="color:var(--muted)">${card.region}</small></span>
+            </div>`;
+        el.addEventListener('click', () => flipCard(i, el));
+        grid.appendChild(el);
+    });
+}
+
+function startTimer() {
+    if (gameTimerInterval) return;
+    gameTimerInterval = setInterval(() => { gameSeconds++; document.getElementById('gameTimer').textContent = gameSeconds; }, 1000);
+}
+
+function flipCard(index, el) {
+    if (isLocked || el.classList.contains('flipped') || el.classList.contains('matched') || flippedCards.length >= 2) return;
+    startTimer();
+    playFlipSound();
+    el.classList.add('flipped');
+    flippedCards.push({ index, el, pairId: cards[index].id });
+
+    if (flippedCards.length === 2) {
+        moves++; document.getElementById('moveCount').textContent = moves;
+        const [first, second] = flippedCards;
+        if (first.pairId === second.pairId) {
+            isLocked = true;
+            setTimeout(() => {
+                first.el.classList.add('matched'); second.el.classList.add('matched');
+                matchedPairs++; document.getElementById('matchCount').textContent = matchedPairs;
+                const cd = cards[first.index];
+                document.getElementById('cultureInfo').innerHTML = `<h4>${cd.emoji} ${cd.name} (${cd.region})</h4><p>${cd.desc}</p>`;
+                showToast(`Ditemukan! ${cd.name} dari ${cd.region}`, 'fa-star', 'var(--accent2)');
+                playMatchSound();
+
+                // Score popup
+                const rect = first.el.getBoundingClientRect();
+                showScorePopup('+1', rect.left + rect.width / 2, rect.top, '#00C853');
+
+                flippedCards = []; isLocked = false;
+                if (matchedPairs === totalPairs) {
+                    clearInterval(gameTimerInterval);
+                    setTimeout(showGameResult, 700);
+                }
+            }, 500);
+        } else {
+            isLocked = true;
+            setTimeout(() => {
+                first.el.classList.remove('flipped'); second.el.classList.remove('flipped');
+                flippedCards = []; isLocked = false;
+            }, 900);
+        }
+    }
+}
+
+function showGameResult() {
+    const stars = moves <= totalPairs * 1.5 ? 3 : moves <= totalPairs * 2.5 ? 2 : 1;
+    const titles = ['Luar Biasa!', 'Bagus Sekali!', 'Semangat!'];
+    const msgs = ['Kamu benar-benar mengenal budaya NTT! Luar biasa!', 'Kerja bagus! Kamu sudah mengenal banyak budaya NTT!', 'Terus bermain dan belajar tentang keberagaman NTT!'];
+    document.getElementById('resultTitle').textContent = titles[3 - stars];
+    document.getElementById('resultMoves').textContent = moves;
+    document.getElementById('resultTime').textContent = gameSeconds;
+    document.getElementById('resultStars').textContent = '⭐'.repeat(stars);
+    document.getElementById('resultMsg').textContent = msgs[3 - stars];
+    document.getElementById('gameResultOverlay').classList.add('show');
+    playVictoryFanfare();
+    launchConfetti();
+}
+function closeResult() { document.getElementById('gameResultOverlay').classList.remove('show'); resetGame(); }
+
+// =============================================
+// YEL-YEL DENGAN MELODI
+// =============================================
+let yelInterval = null, currentYelIndex = -1, currentLineIndex = -1;
+
+function renderYelYels() {
+    document.getElementById('yelCards').innerHTML = yelYelData.map((yel, i) => `
+        <div class="yel-card" id="yel-card-${i}">
+            <div class="yel-card-title"><i class="fas ${yel.icon}"></i> ${yel.title}</div>
+            <div class="yel-lyrics" id="yel-lyrics-${i}">
+                ${yel.lines.map((line, li) => `<div class="line" id="yel-line-${i}-${li}">${line}</div>`).join('')}
+            </div>
+            <button class="yel-play-btn" onclick="toggleYel(${i})" id="yel-btn-${i}">
+                <i class="fas fa-play"></i> <span>Mainkan</span>
+            </button>
+        </div>`).join('');
+}
+
+function toggleYel(index) {
+    if (currentYelIndex === index) { stopYel(); return; }
+    stopYel(); currentYelIndex = index; currentLineIndex = -1;
+    const yel = yelYelData[index];
+    document.getElementById(`yel-card-${index}`).classList.add('playing');
+    document.getElementById(`yel-btn-${index}`).innerHTML = '<i class="fas fa-stop"></i> <span>Berhenti</span>';
+
+    // Setiap baris = 4 ketukan
+    const beatMs = 60000 / yel.bpm;
+    const lineMs = beatMs * 4;
+
+    yelInterval = setInterval(() => {
+        // Hapus highlight sebelumnya
+        if (currentLineIndex >= 0) {
+            const prevLine = document.getElementById(`yel-line-${index}-${currentLineIndex % yel.lines.length}`);
+            if (prevLine) prevLine.classList.remove('active');
+        }
+
+        currentLineIndex++;
+        const li = currentLineIndex % yel.lines.length;
+        const line = document.getElementById(`yel-line-${index}-${li}`);
+        if (line) line.classList.add('active');
+
+        // Mainkan melodi baris ini
+        const melody = yel.melody[li];
+        melody.forEach((freq, noteIdx) => {
+            setTimeout(() => playNote(freq, beatMs / 1000 * 1.2, 'triangle', 0.18), noteIdx * beatMs);
+        });
+
+        // Mainkan bass
+        playNote(yel.bass[li], lineMs / 1000 * 0.8, 'sine', 0.1);
+
+        // Setelah 3 siklus, berhenti
+        if (currentLineIndex >= yel.lines.length * 3) stopYel();
+    }, lineMs);
+}
+
+function stopYel() {
+    clearInterval(yelInterval); yelInterval = null;
+    if (currentYelIndex >= 0) {
+        const card = document.getElementById(`yel-card-${currentYelIndex}`);
+        const btn = document.getElementById(`yel-btn-${currentYelIndex}`);
+        if (card) card.classList.remove('playing');
+        if (btn) btn.innerHTML = '<i class="fas fa-play"></i> <span>Mainkan</span>';
+        yelYelData[currentYelIndex].lines.forEach((_, li) => {
+            const line = document.getElementById(`yel-line-${currentYelIndex}-${li}`);
+            if (line) line.classList.remove('active');
+        });
+    }
+    currentYelIndex = -1; currentLineIndex = -1;
+}
+
+// =============================================
+// DRUM
+// =============================================
+function playDrum(index) {
+    const d = drumInstruments[index];
+    playNote(d.freq, d.duration, d.type, 0.25);
+    const pad = document.querySelectorAll('.drum-pad')[index];
+    pad.classList.add('hit');
+    setTimeout(() => pad.classList.remove('hit'), 300);
+}
+function renderDrumPads() {
+    document.getElementById('drumPads').innerHTML = drumInstruments.map((d, i) => `
+        <div class="drum-pad" onclick="playDrum(${i})"><span class="pi">${d.icon}</span><span class="pn">${d.name}</span></div>`).join('');
+}
+document.addEventListener('keydown', e => { const k = parseInt(e.key); if (k >= 1 && k <= 8) playDrum(k - 1); });
+
+let rhythmInterval = null, activePreset = -1;
+function renderRhythmPresets() {
+    document.getElementById('rhythmPresets').innerHTML = rhythmPresets.map((p, i) => `
+        <button class="rhythm-btn" onclick="toggleRhythm(${i})">${p.name}</button>`).join('');
+}
+function toggleRhythm(index) {
+    if (activePreset === index) { clearInterval(rhythmInterval); rhythmInterval = null; activePreset = -1; document.querySelectorAll('.rhythm-btn').forEach(b => b.classList.remove('active')); return; }
+    clearInterval(rhythmInterval); activePreset = index;
+    document.querySelectorAll('.rhythm-btn').forEach((b, i) => b.classList.toggle('active', i === index));
+    const preset = rhythmPresets[index]; let bi = 0;
+    rhythmInterval = setInterval(() => { const di = preset.beats[bi % preset.beats.length]; if (di >= 0 && di < drumInstruments.length) playDrum(di); bi++; }, preset.tempo);
+}
+
+// =============================================
+// KUIS NTT
+// =============================================
+let quizCurrent = 0, quizScore = 0, quizAnswered = false, shuffledQuiz = [];
+function shuffleQuiz() { shuffledQuiz = [...quizData].sort(() => Math.random() - 0.5); quizCurrent = 0; quizScore = 0; quizAnswered = false; renderQuestion(); }
+
+function renderQuestion() {
+    if (quizCurrent >= shuffledQuiz.length) { showQuizResult(); return; }
+    const q = shuffledQuiz[quizCurrent]; quizAnswered = false;
+    document.getElementById('quizProgressFill').style.width = (quizCurrent / shuffledQuiz.length * 100) + '%';
+    document.getElementById('quizProgressText').textContent = `${quizCurrent}/${shuffledQuiz.length}`;
+    const letters = ['A', 'B', 'C', 'D'];
+    document.getElementById('quizArea').innerHTML = `
+        <div class="quiz-question-card">
+            <h3>${quizCurrent + 1}. ${q.q}</h3>
+            <div class="quiz-options">
+                ${q.options.map((opt, i) => `<button class="quiz-option" onclick="answerQuiz(${i})" id="quiz-opt-${i}"><span class="ol">${letters[i]}</span>${opt}</button>`).join('')}
+            </div>
+        </div>`;
+    document.getElementById('quizFeedback').className = 'quiz-feedback';
+    document.getElementById('quizFeedback').style.display = 'none';
+    document.getElementById('quizNextBtn').classList.remove('show');
+}
+
+function answerQuiz(selected) {
+    if (quizAnswered) return; quizAnswered = true;
+    const q = shuffledQuiz[quizCurrent]; const isCorrect = selected === q.answer;
+    if (isCorrect) quizScore++;
+    q.options.forEach((_, i) => {
+        const btn = document.getElementById(`quiz-opt-${i}`);
+        btn.classList.add('disabled');
+        if (i === q.answer) btn.classList.add('correct');
+        if (i === selected && !isCorrect) btn.classList.add('wrong');
+    });
+    const fb = document.getElementById('quizFeedback');
+    fb.className = `quiz-feedback show ${isCorrect ? 'correct-fb' : 'wrong-fb'}`;
+    fb.innerHTML = isCorrect
+        ? `<i class="fas fa-check-circle"></i> Benar! ${q.explanation}`
+        : `<i class="fas fa-times-circle"></i> Kurang tepat. ${q.explanation}`;
+    document.getElementById('quizNextBtn').classList.add('show');
+
+    if (isCorrect) {
+        playCorrectSound();
+        const btn = document.getElementById(`quiz-opt-${selected}`);
+        const rect = btn.getBoundingClientRect();
+        showScorePopup('+10', rect.right, rect.top, '#00C853');
+    } else {
+        playWrongSound();
+    }
+}
+
+function nextQuestion() { quizCurrent++; renderQuestion(); }
+
+function showQuizResult() {
+    const pct = Math.round((quizScore / shuffledQuiz.length) * 100);
+    let msg = '', emoji = '';
+    if (pct >= 80) { msg = 'Kamu benar-benar paham keberagaman NTT! Luar biasa!'; emoji = '🏆'; }
+    else if (pct >= 60) { msg = 'Bagus! Terus belajar tentang budaya NTT ya!'; emoji = '👏'; }
+    else { msg = 'Jangan menyerah! Ayo pelajari lagi keberagaman NTT kita!'; emoji = '💪'; }
+
+    document.getElementById('quizArea').innerHTML = `
+        <div class="quiz-question-card" style="text-align:center;">
+            <div style="font-size:3.5rem;margin-bottom:1rem;">${emoji}</div>
+            <h3 style="font-size:1.5rem;margin-bottom:1rem;">Hasil Kuis NTT</h3>
+            <p style="font-size:2.2rem;font-weight:900;color:var(--accent);margin-bottom:0.5rem;">${quizScore} / ${shuffledQuiz.length}</p>
+            <p style="color:var(--muted);font-weight:700;margin-bottom:1rem;">${msg}</p>
+            <button class="btn btn-primary" onclick="shuffleQuiz()"><i class="fas fa-redo"></i> Coba Lagi</button>
+        </div>`;
+    document.getElementById('quizProgressFill').style.width = '100%';
+    document.getElementById('quizProgressText').textContent = `${shuffledQuiz.length}/${shuffledQuiz.length}`;
+    document.getElementById('quizFeedback').style.display = 'none';
+    document.getElementById('quizNextBtn').classList.remove('show');
+
+    if (pct >= 80) { playVictoryFanfare(); launchConfetti(); }
+    else if (pct >= 60) { playMatchSound(); }
+}
+
+// =============================================
+// TOAST & CONFETTI
+// =============================================
+function showToast(message, icon, color) {
+    const c = document.getElementById('toastContainer'); const t = document.createElement('div');
+    t.className = 'toast'; t.innerHTML = `<i class="fas ${icon || 'fa-info-circle'}" style="color:${color || 'var(--accent2)'}"></i> ${message}`;
+    c.appendChild(t); setTimeout(() => t.remove(), 3200);
+}
+
+function launchConfetti() {
+    const canvas = document.getElementById('confettiCanvas'); const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const particles = [], colors = ['#FF6B35', '#00C853', '#FFD600', '#00B0FF', '#FF4081', '#7C4DFF', '#FF9100', '#00BFA5'];
+    // Campuran bentuk: kotak dan bintang
+    for (let i = 0; i < 180; i++) {
+        particles.push({
+            x: canvas.width / 2 + (Math.random() - 0.5) * 300,
+            y: canvas.height * 0.4,
+            vx: (Math.random() - 0.5) * 20,
+            vy: -Math.random() * 22 - 5,
+            w: Math.random() * 12 + 4,
+            h: Math.random() * 8 + 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 15,
+            gravity: 0.3 + Math.random() * 0.2,
+            opacity: 1,
+            isStar: Math.random() > 0.6 // 40% berbentuk bintang
+        });
+    }
+    let frame = 0;
+    function drawStar(ctx, x, y, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+            ctx.lineTo(x + r * Math.cos((18 + i * 72) * Math.PI / 180), y - r * Math.sin((18 + i * 72) * Math.PI / 180));
+            ctx.lineTo(x + r * 0.4 * Math.cos((54 + i * 72) * Math.PI / 180), y - r * 0.4 * Math.sin((54 + i * 72) * Math.PI / 180));
+        }
+        ctx.closePath(); ctx.fill();
+    }
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height); let alive = false;
+        particles.forEach(p => {
+            p.x += p.vx; p.vy += p.gravity; p.y += p.vy;
+            p.rotation += p.rotSpeed; p.vx *= 0.99;
+            if (frame > 70) p.opacity -= 0.015;
+            if (p.opacity <= 0) return;
+            alive = true;
+            ctx.save(); ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.translate(p.x, p.y); ctx.rotate(p.rotation * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            if (p.isStar) { drawStar(ctx, 0, 0, p.w); }
+            else { ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+            ctx.restore();
+        });
+        frame++;
+        if (alive && frame < 220) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    animate();
+}
+
+// =============================================
+// SCROLL REVEAL & NAV
+// =============================================
+function initScrollReveal() {
+    const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+function initNavHighlight() {
+    const sections = document.querySelectorAll('section[id]'); const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => { let current = ''; sections.forEach(s => { if (s.getBoundingClientRect().top <= 150) current = s.id; }); navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current)); });
+}
+document.querySelectorAll('a[href^="#"]').forEach(l => { l.addEventListener('click', e => { e.preventDefault(); const t = document.querySelector(l.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+
+// =============================================
+// INIT
+// =============================================
+function init() {
+    initSparkleCanvas();
+    renderFunEmojis();
+    renderMusicNotes();
+    renderNttInfo();
+    renderYelYels();
+    renderDrumPads();
+    renderRhythmPresets();
+    resetGame();
+    shuffleQuiz();
+    initScrollReveal();
+    initNavHighlight();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+window.addEventListener('resize', () => {
+    const c = document.getElementById('confettiCanvas');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
